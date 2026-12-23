@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button, buttonClass } from "@/components/ui/button"
 import { Input, Label, Select, Textarea } from "@/components/ui/input"
 import { useToast } from "@/components/ui/toast"
-import { config } from "@/lib/config"
+import { config, inArtifact } from "@/lib/config"
 import { store, type Feedback } from "@/lib/store"
 import { useStore } from "@/hooks/useStore"
 import { modules } from "@/data/modules"
@@ -21,6 +21,7 @@ export function Live() {
   const [module, setModule] = useState(modules[0].name)
   const [title, setTitle] = useState("")
   const [detail, setDetail] = useState("")
+  const [jiraUrl, setJiraUrl] = useState<string | null>(null)
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -32,8 +33,13 @@ export function Live() {
       const url = new URL(form)
       url.searchParams.set("summary", `[${module}] ${fb.title}`)
       url.searchParams.set("description", `${type} from ${fb.by}\n\n${fb.detail}`)
-      window.open(url.toString(), "_blank", "noopener")
-      toast("Opened Jira Product Discovery with your feedback filled in.")
+      if (inArtifact) {
+        setJiraUrl(url.toString())
+        toast("Logged. Use the link below to finish in Jira Product Discovery.")
+      } else {
+        window.open(url.toString(), "_blank", "noopener")
+        toast("Opened Jira Product Discovery with your feedback filled in.")
+      }
     } else {
       toast("Feedback logged. Add the Jira idea form link to send it to Jira Product Discovery.")
     }
@@ -90,6 +96,7 @@ export function Live() {
             <div><Label htmlFor="fb-title">Title</Label><Input id="fb-title" className="mt-1.5" placeholder="One line that says it" value={title} onChange={(e) => setTitle(e.target.value)} /></div>
             <div><Label htmlFor="fb-detail">Details</Label><Textarea id="fb-detail" className="mt-1.5" placeholder="What happened, what you expected, which client it matters for" value={detail} onChange={(e) => setDetail(e.target.value)} /></div>
             <Button type="submit">Send to the product team</Button>
+            {jiraUrl && <a href={jiraUrl} target="_blank" rel="noreferrer" className={buttonClass({ variant: "outline" })}>Finish in Jira Product Discovery <ExternalLink /></a>}
             <p className="text-xs text-faint">Feedback becomes an idea in Jira Product Discovery, where you can follow its status.</p>
           </form>
         </Card>

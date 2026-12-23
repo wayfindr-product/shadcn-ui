@@ -46,3 +46,7 @@ export const config = {
 }
 
 export type Config = typeof config
+
+/** True when built for the claude.ai artifact host, which blocks iframes of
+ *  other sites, window.open and path-style hashes. */
+export const inArtifact = import.meta.env.VITE_ARTIFACT === "1"

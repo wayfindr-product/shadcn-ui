@@ -14,6 +14,7 @@ import { useStore } from "@/hooks/useStore"
 import { modules } from "@/data/modules"
 import { quizFor, type Quiz } from "@/data/quizzes"
 import { cn } from "@/lib/utils"
+import { inArtifact } from "@/lib/config"
 
 type Tab = "guideline" | "video" | "exam"
 
@@ -70,7 +71,7 @@ export function ModulePage() {
           {m.video?.map((v) => (
             <Card key={v.id} className="overflow-hidden p-0">
               <div className="flex items-center justify-between gap-3 px-5 py-3"><div className="flex items-center gap-2"><PlayCircle className="size-5 text-gold" /><h3>{v.label ?? "Demo"}</h3></div>{seen.includes("video") && <Badge tone="green"><Check className="size-3.5" /> Watched</Badge>}</div>
-              {v.kind === "youtube" ? (
+              {v.kind === "youtube" && !inArtifact ? (
                 <iframe
                   title={v.label ?? m.name}
                   className="aspect-video w-full"
@@ -81,8 +82,8 @@ export function ModulePage() {
                 />
               ) : (
                 <div className="flex flex-col items-start gap-3 border-t border-line px-5 py-5">
-                  <p className="text-sm text-mut">An interactive walkthrough. Click through the real screens at your own pace.</p>
-                  <a href={v.id} target="_blank" rel="noreferrer" onClick={() => store.markViewed(m.id, "video")} className={buttonClass()}>Open walkthrough <ExternalLink /></a>
+                  <p className="text-sm text-mut">{v.kind === "youtube" ? "A recorded demo on YouTube." : "An interactive walkthrough. Click through the real screens at your own pace."}</p>
+                  <a href={v.kind === "youtube" ? `https://www.youtube.com/watch?v=${v.id}` : v.id} target="_blank" rel="noreferrer" onClick={() => store.markViewed(m.id, "video")} className={buttonClass()}>{v.kind === "youtube" ? "Watch on YouTube" : "Open walkthrough"} <ExternalLink /></a>
                 </div>
               )}
             </Card>

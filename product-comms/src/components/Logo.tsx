@@ -1,3 +1,5 @@
+import wordmark from "@/assets/wordmark.svg?raw"
+
 export function Logo({ size = 30 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="shrink-0">
@@ -7,7 +9,7 @@ export function Logo({ size = 30 }: { size?: number }) {
   )
 }
 
-/** Full Wayfindr wordmark from wayfindr.io, gold on dark. */
+/** Full Wayfindr wordmark from wayfindr.io, gold on dark, inlined so it works everywhere. */
 export function Wordmark({ className }: { className?: string }) {
-  return <img src={`${import.meta.env.BASE_URL}logo-yellow.svg`} alt="Wayfindr" className={className} />
+  return <span role="img" aria-label="Wayfindr" className={className} style={{ display: "inline-block" }} dangerouslySetInnerHTML={{ __html: wordmark.replace("<svg ", '<svg style="height:100%;width:auto" ') }} />
 }

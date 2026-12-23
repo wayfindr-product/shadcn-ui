@@ -47,3 +47,19 @@ When `jiraDiscoveryIdeaForm` is set, feedback opens the Jira Product Discovery i
 ## Design
 
 Brand colors and fonts come from wayfindr.io: navy, gold, green and purple, Nohemi for headings and Lato for text. Delete actions use a trash icon; a cross only closes panels.
+
+## Claude artifact build
+
+The same app can run as a claude.ai artifact, which blocks third-party iframes, popups and path-style URL hashes:
+
+```bash
+BASE_PATH=./ OUT_DIR=dist-artifact VITE_ARTIFACT=1 npx vite build
+```
+
+Publish the files in `dist-artifact` as the artifact's files.
+
+The artifact host cannot attach the GitHub Pages build directly, so `scripts/single-file.mjs` folds the artifact build into one HTML file (`dist-artifact/bundle-product-hub.html`) that is uploaded as the artifact's only file:
+
+```bash
+node scripts/single-file.mjs
+```

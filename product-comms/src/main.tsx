@@ -1,6 +1,6 @@
 import React from "react"
 import ReactDOM from "react-dom/client"
-import { HashRouter, Navigate, Route, Routes, useLocation } from "react-router-dom"
+import { HashRouter, MemoryRouter, Navigate, Route, Routes, useLocation } from "react-router-dom"
 import "./index.css"
 import { ToastProvider } from "./components/ui/toast"
 import { Shell } from "./components/Shell"
@@ -11,6 +11,10 @@ import { Live } from "./pages/Live"
 import { Learn } from "./pages/Learn"
 import { ModulePage } from "./pages/ModulePage"
 import { store } from "./lib/store"
+import { inArtifact } from "./lib/config"
+
+// The artifact host allows only plain #names, so routes live in memory there.
+const Router = inArtifact ? MemoryRouter : HashRouter
 
 function RequireUser({ children }: { children: React.ReactNode }) {
   const loc = useLocation()
@@ -23,7 +27,7 @@ function RequireUser({ children }: { children: React.ReactNode }) {
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ToastProvider>
-      <HashRouter>
+      <Router>
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/app" element={<RequireUser><Shell /></RequireUser>}>
@@ -36,7 +40,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </HashRouter>
+      </Router>
     </ToastProvider>
   </React.StrictMode>,
 )

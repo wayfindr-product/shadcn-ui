@@ -7,6 +7,7 @@ import path from "node:path"
 // deploy workflow; local dev and a custom domain use "/".
 export default defineConfig({
   base: process.env.BASE_PATH || "/",
+  build: { outDir: process.env.OUT_DIR || "dist" },
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(__dirname, "src") } },
 })
