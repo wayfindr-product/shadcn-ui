@@ -1,0 +1,10 @@
+{
+  "waves": [
+    { "id": "w1", "title": "Order Management V2 pilot", "when": "2026-12-22", "status": "In progress", "modules": ["Order Management V2"], "audience": "One pilot client", "notes": "Bug fixing complete, pilot starts in the last week of December." },
+    { "id": "w2", "title": "Client Analytics and Reports", "when": "2027-01-31", "status": "Planned", "modules": ["Client Analytics and Reports"], "audience": "All Bundle 2.0 clients", "notes": "Follows the review with leadership." },
+    { "id": "w3", "title": "Order Management V2 general release", "when": "2027-02-28", "status": "Planned", "modules": ["Order Management V2"], "audience": "All clients", "notes": "After pilot feedback is folded in." },
+    { "id": "w4", "title": "Shipment Management V2", "when": "2027-03-31", "status": "Planned", "modules": ["Shipment Management V2"], "audience": "All clients", "notes": "End-to-end testing starts once Order V2 is out." },
+    { "id": "w5", "title": "Internal Dashboard insights and Client Admin Settings", "when": "2027-05-31", "status": "Planned", "modules": ["Internal Dashboard", "Client Admin Settings"], "audience": "Internal team, then client admins", "notes": "Two releases, internal first." },
+    { "id": "w6", "title": "Self-served onboarding", "when": "2027-06-30", "status": "Planned", "modules": ["Minnow"], "audience": "New clients", "notes": "MSA generation and signing included." }
+  ]
+}

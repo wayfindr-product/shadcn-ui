@@ -1,0 +1,8 @@
+{
+  "sessions": [
+    { "quarter": "Q1 2027", "date": "2027-03-12", "theme": "What is live in Bundle 2.0", "modules": ["Client Dashboard", "Inventory Management", "Global Freight"], "format": "30 minutes, live demo plus a five-question quiz", "owner": "Product team", "status": "Scheduled" },
+    { "quarter": "Q2 2027", "date": "2027-06-11", "theme": "Orders and shipments, rebuilt", "modules": ["Order Management V2", "Shipment Management V2", "Client Analytics and Reports"], "format": "30 minutes, pilot client story and demo", "owner": "Product team", "status": "Planned" },
+    { "quarter": "Q3 2027", "date": "2027-09-17", "theme": "Running the platform", "modules": ["Internal Dashboard", "Internal Analytics", "Client Admin Settings"], "format": "30 minutes, for operations and customer service", "owner": "Product team", "status": "Planned" },
+    { "quarter": "Q4 2027", "date": "2027-12-10", "theme": "What is next for FY28", "modules": ["Self-served onboarding", "Bundle MCP", "Whitelabelling"], "format": "45 minutes, roadmap review with leadership", "owner": "Product team", "status": "Planned" }
+  ]
+}

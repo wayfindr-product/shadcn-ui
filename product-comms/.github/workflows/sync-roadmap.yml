@@ -1,0 +1,30 @@
+name: Sync roadmap from Jira Product Discovery
+
+on:
+  schedule:
+    - cron: "17 2 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync-jira.mjs
+        env:
+          JIRA_SITE: ${{ vars.JIRA_SITE }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          JPD_PROJECT_KEY: ${{ vars.JPD_PROJECT_KEY }}
+      - name: Commit changes
+        run: |
+          git config user.name "roadmap-sync"
+          git config user.email "roadmap-sync@users.noreply.github.com"
+          git add src/data/roadmap.json
+          git diff --cached --quiet || git commit -m "chore: sync roadmap from Jira" && git push
