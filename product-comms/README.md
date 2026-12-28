@@ -33,7 +33,6 @@ To log sign-ins and scores for the whole company, follow `scripts/apps-script/RE
 | Exam questions | `src/data/quizzes.ts` (drafts are marked `draft: true`) |
 | Prioritization | `src/data/prioritization.json`, copied from the Prod roadmap tab of the FY27 sheet |
 | Phase timeline | `src/data/timeline.json`, or let the sync workflow write it from Jira project FY27 |
-| Roll-out waves | `src/data/rollout.json` |
 | Show and Tell sessions | `src/data/showtell.json` |
 | Teams in the sign-in form | `src/data/team.ts` |
 
