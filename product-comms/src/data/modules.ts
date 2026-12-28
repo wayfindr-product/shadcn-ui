@@ -112,7 +112,6 @@ export const modules: Module[] = [
       { id: "SixeDeuxxUM", label: "Chapter 1: The Concepts", length: "2:23" },
       { id: "qJ96ZWDbrOc", label: "Chapter 2: Purchase Orders", length: "3:06" },
       { id: "B5ji4gHqLJM", label: "Chapter 3: Freight Shipment", length: "5:22" },
-      { id: "QbPQ3dMxoJM", label: "Chapter 3: Freight Shipment", length: "4:56" },
     ],
     facts: [
       "Only Wayfindr Admin and Superadmin create bookings, through a five-step wizard.",
