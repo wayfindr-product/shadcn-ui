@@ -9,6 +9,7 @@ import { Dashboard } from "./pages/Dashboard"
 import { Timeline } from "./pages/Timeline"
 import { Live } from "./pages/Live"
 import { Learn } from "./pages/Learn"
+import { FeedbackPage } from "./pages/Feedback"
 import { ModulePage } from "./pages/ModulePage"
 import { store } from "./lib/store"
 import { inArtifact } from "./lib/config"
@@ -35,6 +36,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="timeline" element={<Timeline />} />
             <Route path="live" element={<Live />} />
+            <Route path="feedback" element={<FeedbackPage />} />
             <Route path="learn" element={<Learn />} />
             <Route path="learn/:moduleId" element={<ModulePage />} />
           </Route>

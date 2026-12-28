@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom"
-import { LayoutDashboard, CalendarRange, PlayCircle, GraduationCap, LogOut } from "lucide-react"
+import { LayoutDashboard, CalendarRange, PlayCircle, GraduationCap, MessageSquare, LogOut } from "lucide-react"
 import { Logo } from "./Logo"
 import { config } from "@/lib/config"
 import { store } from "@/lib/store"
@@ -7,10 +7,11 @@ import { useStore } from "@/hooks/useStore"
 import { cn } from "@/lib/utils"
 
 const NAV = [
-  { to: "/app/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/app/timeline", label: "FY27 roadmap", icon: CalendarRange },
-  { to: "/app/live", label: "Bundle Live", icon: PlayCircle },
-  { to: "/app/learn", label: "Learn Bundle", icon: GraduationCap },
+  { to: "/app/dashboard", label: "Dashboard", short: "Dashboard", icon: LayoutDashboard },
+  { to: "/app/timeline", label: "FY27 roadmap", short: "Roadmap", icon: CalendarRange },
+  { to: "/app/live", label: "Bundle Live", short: "Live", icon: PlayCircle },
+  { to: "/app/learn", label: "Learn Bundle", short: "Learn", icon: GraduationCap },
+  { to: "/app/feedback", label: "Feedback", short: "Feedback", icon: MessageSquare },
 ]
 
 export function Shell() {
@@ -24,19 +25,19 @@ export function Shell() {
           <Logo />
           <span className="label font-display text-lg font-bold">{config.appName}</span>
         </div>
-        {NAV.map(({ to, label, icon: Icon }) => (
+        {NAV.map(({ to, label, short, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
               cn(
-                "relative flex min-h-[54px] flex-1 flex-col items-center justify-center gap-1 rounded-[10px] px-0 text-[13px] font-bold text-mut no-underline md:min-h-11 md:flex-none md:flex-row md:justify-start md:gap-[18px] md:px-3 md:text-[15px]",
+                "relative flex min-h-[54px] flex-1 flex-col items-center justify-center gap-1 rounded-[10px] px-0 text-xs font-bold text-mut no-underline md:min-h-11 md:flex-none md:flex-row md:justify-start md:gap-[18px] md:px-3 md:text-[15px]",
                 isActive ? "bg-gold-tint text-gold-2" : "hover:bg-card hover:text-ink",
               )
             }
           >
             <Icon className="size-5 shrink-0" />
-            <span className="label">{label}</span>
+            <span className="label"><span className="md:hidden">{short}</span><span className="hidden md:inline">{label}</span></span>
           </NavLink>
         ))}
         <div className="mt-auto hidden items-center gap-3.5 px-1.5 pt-3 text-sm text-mut md:flex">

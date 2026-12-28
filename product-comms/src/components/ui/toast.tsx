@@ -16,7 +16,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <Ctx.Provider value={push}>
       {children}
-      <div className="pointer-events-none fixed inset-x-0 bottom-7 z-[60] flex flex-col items-center gap-2">
+      <div className="pointer-events-none fixed inset-x-0 bottom-20 md:bottom-7 z-[60] flex flex-col items-center gap-2">
         <AnimatePresence>
           {items.map((t) => (
             <motion.div key={t.id} role="status" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} className="rounded-xl bg-ink px-4 py-2.5 font-bold text-canvas shadow-lg">
