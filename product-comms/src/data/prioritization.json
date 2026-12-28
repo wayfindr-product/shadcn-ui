@@ -3,145 +3,121 @@
   "updatedAt": "2026-12-28",
   "items": [
     {
-      "priority": 0,
       "title": "Wynn Freight Desk migration to Bundle",
       "quarter": "Q1",
       "inProgress": true
     },
     {
-      "priority": 1,
       "title": "Order Management - Phase 2",
       "quarter": "Q1",
       "inProgress": false
     },
     {
-      "priority": 2,
       "title": "Inventory management - Phase 2",
       "quarter": "Q1",
       "inProgress": false
     },
     {
-      "priority": 3,
       "title": "Internal Dashboard - Phase 2",
       "quarter": "Q1",
       "inProgress": false
     },
     {
-      "priority": 4,
       "title": "Bundle V2 - Client Admin Settings",
       "quarter": "Q1",
       "inProgress": true
     },
     {
-      "priority": 14,
       "title": "PO and Freight Mgmt - Phase 2",
       "quarter": "Q2",
       "inProgress": false
     },
     {
-      "priority": 21,
       "title": "Supplier bidding feature",
       "quarter": "Q2",
       "inProgress": false
     },
     {
-      "priority": 6,
       "title": "Client Analytics and Reports - Phase 2",
       "quarter": "Q2",
       "inProgress": false
     },
     {
-      "priority": 7,
       "title": "Bundle V2 Supplier Performance",
       "quarter": "Q2",
       "inProgress": false
     },
     {
-      "priority": 11,
       "title": "Bundle v2 UX / UI Redesign",
       "quarter": "Q2",
       "inProgress": false
     },
     {
-      "priority": 8,
       "title": "Bundle MCP (AI powered SaaS offering)",
       "quarter": "Q3",
       "inProgress": false
     },
     {
-      "priority": 23,
       "title": "Invoicing / finance / rate shopping / carrier options at checkout",
       "quarter": "Q3",
       "inProgress": false
     },
     {
-      "priority": 5,
       "title": "Minnow Program / Self served onboarding",
       "quarter": "Q3",
       "inProgress": false
     },
     {
-      "priority": 12,
       "title": "Creating Onboarding Dashboard in Bundle",
       "quarter": "Q3",
       "inProgress": false
     },
     {
-      "priority": 13,
       "title": "Bundle MCP (for internal users)",
       "quarter": "Q3",
       "inProgress": false
     },
     {
-      "priority": 9,
       "title": "Wayfindr Insurance",
       "quarter": "Q4",
       "inProgress": false
     },
     {
-      "priority": 10,
       "title": "Moat Product - MoR / IoR",
       "quarter": "Q4",
       "inProgress": false
     },
     {
-      "priority": 15,
       "title": "Bundle V2 Carrier Network Expansion",
       "quarter": "Q4",
       "inProgress": false
     },
     {
-      "priority": 16,
       "title": "Bundle Onboarding revamp",
       "quarter": "Q4",
       "inProgress": false
     },
     {
-      "priority": 17,
       "title": "Whitelabelling Bundle",
       "quarter": "Q4",
       "inProgress": false
     },
     {
-      "priority": 18,
       "title": "HubSpot Migration (to Bundle)",
       "quarter": "2028",
       "inProgress": false
     },
     {
-      "priority": 19,
       "title": "Bundle AI Chatbot",
       "quarter": "2028",
       "inProgress": false
     },
     {
-      "priority": 20,
       "title": "Zendesk Automation",
       "quarter": "2028",
       "inProgress": false
     },
     {
-      "priority": 22,
       "title": "Sales presentation creation",
       "quarter": "2028",
       "inProgress": false

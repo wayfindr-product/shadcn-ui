@@ -22,7 +22,7 @@ export function Timeline() {
 
   return (
     <div className="enter flex flex-col gap-5">
-      <PageTop title="FY27 product roadmap" lead="What the product team has agreed to build this year, in which order, and when each phase runs. Dates past this quarter are plans, not promises.">
+      <PageTop title="FY27 product roadmap" lead="What the product team has agreed to build this year, and when each phase runs. Dates past this quarter are plans, not promises.">
         <a href={config.links.jiraDiscoveryProduct} target="_blank" rel="noreferrer" className={buttonClass({ variant: "outline" })}>Jira Product Discovery <ExternalLink /></a>
       </PageTop>
 
@@ -31,7 +31,7 @@ export function Timeline() {
       {tab === "priority" && (
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-mut">
-            <span>Ranked by leadership. The number is the final priority across the whole year; the column is the quarter work is expected to start.</span>
+            <span>Each column is the quarter work is expected to start.</span>
             <a href={config.links.roadmapSheet} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-xs text-faint hover:text-ink"><RefreshCw className="size-3" /> Sheet updated {prioritization.updatedAt}</a>
           </div>
           <div className="grid gap-3.5 lg:grid-cols-5 md:grid-cols-3 sm:grid-cols-2">
@@ -44,8 +44,7 @@ export function Timeline() {
                     <span className="num text-xs text-faint">{list.length}</span>
                   </div>
                   {list.map((i) => (
-                    <div key={i.priority} className={cn("glow flex items-start gap-3 rounded-xl border px-3 py-2.5", i.inProgress ? "border-gold/50 bg-gold-tint/40" : "border-line bg-lift/40")}>
-                      <span className={cn("num grid size-7 shrink-0 place-items-center rounded-lg font-display text-sm font-extrabold", i.inProgress ? "bg-gold text-gold-ink" : "bg-card text-gold")}>{i.priority}</span>
+                    <div key={i.title} className={cn("glow flex items-start gap-3 rounded-xl border px-3 py-2.5", i.inProgress ? "border-gold/50 bg-gold-tint/40" : "border-line bg-lift/40")}>
                       <div className="min-w-0">
                         <div className="text-sm font-bold leading-tight">{i.title}</div>
                         {i.inProgress && <span className="mt-1 inline-flex items-center gap-1 text-xs text-gold-2"><i className="size-1.5 rounded-full bg-gold pulse" /> In progress</span>}
