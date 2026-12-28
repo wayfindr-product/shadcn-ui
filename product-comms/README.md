@@ -30,6 +30,7 @@ To log sign-ins and scores for the whole company, follow `scripts/apps-script/RE
 | --- | --- |
 | Links, demo URLs, playground prototypes, Jira form | `src/lib/config.ts` |
 | Modules, summaries, facts, videos, guideline links | `src/data/modules.ts` |
+| Demo videos | `videos` per module in `src/data/modules.ts` (YouTube ID, title, length), thumbnail in `public/video/thumbs/<id>.jpg` |
 | Exams | Google Drive folder linked from `config.links.examFolder` |
 | Prioritization | `src/data/prioritization.json`, copied from the Prod roadmap tab of the FY27 sheet |
 | Phase timeline | `src/data/timeline.json`, or let the sync workflow write it from Jira project FY27 |
@@ -58,7 +59,7 @@ BASE_PATH=./ OUT_DIR=dist-artifact VITE_ARTIFACT=1 npx vite build
 
 Publish the files in `dist-artifact` as the artifact's files.
 
-The artifact host cannot attach the GitHub Pages build directly, so `scripts/single-file.mjs` folds the artifact build into one HTML file (`dist-artifact/bundle-product-hub.html`) that is uploaded as the artifact's `index.html`. The landing video stays separate, so upload `video/landing.mp4` and `video/landing-poster.jpg` beside it:
+The artifact host cannot attach the GitHub Pages build directly, so `scripts/single-file.mjs` folds the artifact build into one HTML file (`dist-artifact/bundle-product-hub.html`) that is uploaded as the artifact's `index.html`. The landing video stays separate, so upload the `video` folder beside it:
 
 ```bash
 node scripts/single-file.mjs

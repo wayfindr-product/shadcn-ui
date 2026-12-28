@@ -19,7 +19,6 @@ export const config = {
   leaderboardCsv: "",
 
   jiraSite: "wayfindr.atlassian.net",
-  demoPlaylistId: "PLAFYB2c5n31c",
   links: {
     demoEnvironment: "https://testing.bundle.wayfindr.io/",
     demoAdminEnvironment: "https://admin.testing.bundle.wayfindr.io/",

@@ -23,7 +23,7 @@ export function Learn() {
         <h2 className="mb-3">Modules</h2>
         <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
           {modules.map((m, i) => {
-            const { steps, done } = stepsFor(viewed[m.id] ?? [])
+            const { guideline, video, exam, done, total, complete } = stepsFor(m, viewed[m.id] ?? [])
             return (
               <Link key={m.id} to={`/app/learn/${m.id}`} className={cn("group flex flex-col gap-3 rounded-card border border-line bg-card p-5 no-underline transition-[transform,border-color] hover:-translate-y-0.5 hover:border-gold/60", m.status !== "Live" && "opacity-80")}>
                 <div className="flex items-start justify-between gap-3">
@@ -36,13 +36,13 @@ export function Learn() {
                 </div>
                 <div className="mt-auto">
                   <div className="mb-1.5 flex items-center gap-3 text-xs text-mut">
-                    <Step ok={steps[0]} icon={BookOpen} label="Guideline" />
-                    <Step ok={steps[1]} icon={PlayCircle} label="Demo" />
-                    <Step ok={steps[2]} icon={ClipboardCheck} label="Exam" />
+                    <Step ok={guideline} icon={BookOpen} label="Guideline" />
+                    {m.videos && <Step ok={video} icon={PlayCircle} label={m.videos.length > 1 ? `${m.videos.length} demos` : "Demo"} />}
+                    <Step ok={exam} icon={ClipboardCheck} label="Exam" />
                   </div>
-                  <Bar value={(done / 3) * 100} tone={done === 3 ? "green" : "gold"} />
+                  <Bar value={(done / total) * 100} tone={complete ? "green" : "gold"} />
                 </div>
-                <span className="inline-flex items-center gap-1 text-sm font-bold text-gold">{done === 3 ? "Review" : done ? "Continue" : "Start"} <ArrowRight className="size-3.5" /></span>
+                <span className="inline-flex items-center gap-1 text-sm font-bold text-gold">{complete ? "Review" : done ? "Continue" : "Start"} <ArrowRight className="size-3.5" /></span>
               </Link>
             )
           })}

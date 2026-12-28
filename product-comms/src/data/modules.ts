@@ -1,9 +1,12 @@
 /**
  * Bundle modules as taught in the Product Education area. Summaries and facts
  * come from the Bundle 2.0 guidelines in the Confluence Guest space.
- * Add a YouTube ID per module so its Demo tab opens that video on the playlist;
- * without one the tab opens the whole playlist.
+ * Each video plays inside its module: add the YouTube ID, title and length to
+ * `videos` and save a thumbnail under public/video/thumbs.
  */
+/** A YouTube video. Its thumbnail is public/video/thumbs/<id>.jpg. */
+export type Video = { id: string; label: string; length: string }
+
 export type Module = {
   id: string
   name: string
@@ -12,7 +15,7 @@ export type Module = {
   audience: "Clients" | "Internal" | "Clients and internal"
   status: "Live" | "In development" | "Planned"
   guidelineUrl: string
-  video?: { kind: "youtube" | "supademo"; id: string; label?: string }[]
+  videos?: Video[]
   googleFormUrl?: string
   facts: string[]
 }
@@ -27,7 +30,6 @@ export const modules: Module[] = [
     audience: "Clients and internal",
     status: "Live",
     guidelineUrl: "https://wayfindr.atlassian.net/wiki/spaces/GS/pages/146243624",
-    video: [{ kind: "supademo", id: "https://demo.wayfindr.io/demo/cmsipsuf003eavt0j7u9ob9yr", label: "Walkthrough" }],
     facts: [
       "The date picker looks back at most six months and covers at most 31 days.",
       "The date filter only changes Average Transit Time, Average Fulfillment Time and Shipments.",
@@ -47,7 +49,6 @@ export const modules: Module[] = [
     audience: "Internal",
     status: "Live",
     guidelineUrl: "https://wayfindr.atlassian.net/wiki/spaces/GS/pages/124846108",
-    video: [{ kind: "supademo", id: "https://demo.wayfindr.io/demo/cmqyqv5zr071ww60jlrf49vd4", label: "Walkthrough" }],
     facts: [
       "Global Metrics are four numbers: total orders, total shipments, active clients and connected warehouses.",
       "The default range is the current month up to the latest completed hour.",
@@ -85,10 +86,8 @@ export const modules: Module[] = [
     audience: "Clients and internal",
     status: "Live",
     guidelineUrl: "https://wayfindr.atlassian.net/wiki/spaces/GS/pages/108888083",
-    video: [
-      { kind: "supademo", id: "https://demo.wayfindr.io/demo/cmqutuuj901hqwo0k60ufxj9l", label: "Registration" },
-      { kind: "supademo", id: "https://demo.wayfindr.io/demo/cmqutxll40209yk0jtj3sifbc", label: "Connect Shopify" },
-      { kind: "supademo", id: "https://demo.wayfindr.io/demo/cmqutybcg01c4v00jvur8u747", label: "Connect WooCommerce" },
+    videos: [
+      { id: "uPtBv_4SLhg", label: "Store Configuration", length: "0:36" },
     ],
     facts: [
       "An invitation code arrives by email and works once per registration.",
@@ -109,6 +108,12 @@ export const modules: Module[] = [
     status: "Live",
     guidelineUrl: "https://wayfindr.atlassian.net/wiki/spaces/GS/pages/162856964",
     googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeaBLKwTlo5vOxLpbta8edEQNyTCSkEzVO7dq_ZexyOI3h6PQ/viewform",
+    videos: [
+      { id: "SixeDeuxxUM", label: "Chapter 1: The Concepts", length: "2:23" },
+      { id: "qJ96ZWDbrOc", label: "Chapter 2: Purchase Orders", length: "3:06" },
+      { id: "B5ji4gHqLJM", label: "Chapter 3: Freight Shipment", length: "5:22" },
+      { id: "QbPQ3dMxoJM", label: "Chapter 3: Freight Shipment", length: "4:56" },
+    ],
     facts: [
       "Only Wayfindr Admin and Superadmin create bookings, through a five-step wizard.",
       "A booking can hold several POs, but all from the same supplier.",
@@ -128,7 +133,9 @@ export const modules: Module[] = [
     audience: "Clients and internal",
     status: "Live",
     guidelineUrl: "https://wayfindr.atlassian.net/wiki/spaces/GS/pages/194380978",
-    video: [{ kind: "youtube", id: "FwXmiCTEvJo", label: "Inventory Management V2" }],
+    videos: [
+      { id: "FwXmiCTEvJo", label: "Inventory Management V2", length: "5:48" },
+    ],
     facts: [
       "The module needs the Inventory V2 feature flag per client; otherwise the old single list shows.",
       "SKU detail has six tabs: Overview, Stock and Sync, Batches, Serials, Orders, Adjustment.",
@@ -148,6 +155,9 @@ export const modules: Module[] = [
     audience: "Clients and internal",
     status: "In development",
     guidelineUrl: "https://wayfindr.atlassian.net/wiki/spaces/GS/overview",
+    videos: [
+      { id: "Cq5L-sj2FzM", label: "Order Management V2", length: "5:01" },
+    ],
     facts: [
       "Multi-warehouse fulfillment is the top-ranked item in the FY27 prioritization.",
       "Partial fulfillment is ranked second.",

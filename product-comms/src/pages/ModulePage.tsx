@@ -1,11 +1,12 @@
 import { useState } from "react"
 import { Link, Navigate, useParams } from "react-router-dom"
-import { ArrowLeft, BookOpen, Check, ClipboardCheck, ExternalLink, PlayCircle } from "lucide-react"
+import { ArrowLeft, BookOpen, Check, ClipboardCheck, ExternalLink } from "lucide-react"
 import { Card, CardHeader } from "@/components/ui/card"
 import { Badge, statusTone } from "@/components/ui/badge"
 import { Button, buttonClass } from "@/components/ui/button"
 import { Tabs } from "@/components/ui/tabs"
 import { Ring } from "@/components/ui/progress"
+import { VideoCard } from "@/components/VideoCard"
 import { store } from "@/lib/store"
 import { useStore } from "@/hooks/useStore"
 import { modules } from "@/data/modules"
@@ -22,9 +23,7 @@ export function ModulePage() {
   const { viewed } = useStore()
   if (!m) return <Navigate to="/app/learn" replace />
   const seen = viewed[m.id] ?? []
-  const { done } = stepsFor(seen)
-  const youtube = m.video?.find((v) => v.kind === "youtube")
-  const videoUrl = youtube ? `https://www.youtube.com/watch?v=${youtube.id}&list=${config.demoPlaylistId}` : config.links.demoPlaylist
+  const { done, total, complete } = stepsFor(m, seen)
 
   return (
     <div className="enter flex flex-col gap-5">
@@ -35,10 +34,10 @@ export function ModulePage() {
           <h1>{m.name}</h1>
           <p className="mt-2 text-mut">{m.summary}</p>
         </div>
-        <Ring value={done / 3} label={`${done}/3`} sub={done === 3 ? "complete" : "steps done"} tone={done === 3 ? "#4fb88a" : "#efba5a"} size={92} />
+        <Ring value={done / total} label={`${done}/${total}`} sub={complete ? "complete" : "steps done"} tone={complete ? "#4fb88a" : "#efba5a"} size={92} />
       </div>
 
-      <Tabs value={tab} onChange={setTab} items={[{ value: "guideline", label: "Guideline" }, { value: "video", label: "Demo video" }, { value: "exam", label: "Exam" }]} />
+      <Tabs value={tab} onChange={setTab} items={[{ value: "guideline", label: "Guideline" }, { value: "video", label: "Demo video", count: m.videos?.length }, { value: "exam", label: "Exam" }]} />
 
       {tab === "guideline" && (
         <div className="grid gap-3.5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
@@ -60,11 +59,13 @@ export function ModulePage() {
         </div>
       )}
 
-      {tab === "video" && (
-        <StepCard icon={PlayCircle} title={youtube?.label ?? "Demo video"} done={seen.includes("video")} doneLabel="Watched"
-          text={youtube ? "A recorded walkthrough of this module on the Bundle demo playlist." : "The demo playlist on YouTube holds the recorded walkthroughs. Pick this module's video from the list."}
-          href={videoUrl} cta={youtube ? "Watch on YouTube" : "Open the demo playlist"} onOpen={() => store.markViewed(m.id, "video")} />
-      )}
+      {tab === "video" && (m.videos ? (
+        <div className={cn("grid gap-3.5", m.videos.length > 1 ? "lg:grid-cols-2" : "max-w-[960px]")}>
+          {m.videos.map((v) => <VideoCard key={v.id} video={v} onPlay={() => store.markViewed(m.id, "video")} />)}
+        </div>
+      ) : (
+        <Card className="max-w-[720px] text-mut">No demo video for this module yet. The guideline and the exam are enough to complete it.</Card>
+      ))}
 
       {tab === "exam" && (
         <StepCard icon={ClipboardCheck} title="Exam" done={seen.includes("exam")} doneLabel="Opened"
@@ -75,7 +76,7 @@ export function ModulePage() {
   )
 }
 
-function StepCard({ icon: Icon, title, done, doneLabel, text, href, cta, onOpen }: { icon: typeof PlayCircle; title: string; done: boolean; doneLabel: string; text: string; href: string; cta: string; onOpen: () => void }) {
+function StepCard({ icon: Icon, title, done, doneLabel, text, href, cta, onOpen }: { icon: typeof BookOpen; title: string; done: boolean; doneLabel: string; text: string; href: string; cta: string; onOpen: () => void }) {
   return (
     <Card className="flex max-w-[720px] flex-col gap-3">
       <CardHeader className="mb-0"><div className="flex items-center gap-2"><Icon className="size-5 text-gold" /><h2>{title}</h2></div>{done && <Badge tone="green"><Check className="size-3.5" /> {doneLabel}</Badge>}</CardHeader>
