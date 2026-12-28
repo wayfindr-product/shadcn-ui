@@ -30,6 +30,9 @@ export const modules: Module[] = [
     audience: "Clients and internal",
     status: "Live",
     guidelineUrl: "https://wayfindr.atlassian.net/wiki/spaces/GS/pages/146243624",
+    videos: [
+      { id: "t7MTlWfZKUg", label: "Monitor Operations and Manage Alerts", length: "1:34" },
+    ],
     facts: [
       "The date picker looks back at most six months and covers at most 31 days.",
       "The date filter only changes Average Transit Time, Average Fulfillment Time and Shipments.",
@@ -87,6 +90,7 @@ export const modules: Module[] = [
     status: "Live",
     guidelineUrl: "https://wayfindr.atlassian.net/wiki/spaces/GS/pages/108888083",
     videos: [
+      { id: "351BlJxh_xE", label: "Connect a WooCommerce Store", length: "0:44" },
       { id: "uPtBv_4SLhg", label: "Store Configuration", length: "0:36" },
     ],
     facts: [
