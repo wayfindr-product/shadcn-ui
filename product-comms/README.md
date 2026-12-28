@@ -58,8 +58,12 @@ BASE_PATH=./ OUT_DIR=dist-artifact VITE_ARTIFACT=1 npx vite build
 
 Publish the files in `dist-artifact` as the artifact's files.
 
-The artifact host cannot attach the GitHub Pages build directly, so `scripts/single-file.mjs` folds the artifact build into one HTML file (`dist-artifact/bundle-product-hub.html`) that is uploaded as the artifact's only file:
+The artifact host cannot attach the GitHub Pages build directly, so `scripts/single-file.mjs` folds the artifact build into one HTML file (`dist-artifact/bundle-product-hub.html`) that is uploaded as the artifact's `index.html`. The landing video stays separate, so upload `video/landing.mp4` and `video/landing-poster.jpg` beside it:
 
 ```bash
 node scripts/single-file.mjs
 ```
+
+## Landing video
+
+`public/video/landing.mp4` is a silent loop cut from the first 6.4 seconds of the supplied clip, with the end blended into the start. The rest of the clip shows a mock website with another company name and button, so it is left out. `landing-poster.jpg` shows while the video loads and for people who prefer reduced motion.
