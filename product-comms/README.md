@@ -1,6 +1,6 @@
 # Bundle Product Hub
 
-Internal web app for FY27 product communication at Wayfindr. One place for the FY27 product roadmap (prioritization, phase timeline and Show and Tell), the Bundle demo environment and prototypes, feedback to the product team, and a short exam per module with rankings.
+Internal web app for FY27 product communication at Wayfindr. One place for the FY27 product roadmap (prioritization, phase timeline and Show and Tell), the Bundle demo environment and prototypes, feedback to the product team, and a guideline, demo video and exam per module.
 
 Static site: React, Vite, Tailwind, shadcn-style components. Hosted on GitHub Pages. No backend; optional Google Sheet for tracking.
 
@@ -30,7 +30,7 @@ To log sign-ins and scores for the whole company, follow `scripts/apps-script/RE
 | --- | --- |
 | Links, demo URLs, playground prototypes, Jira form | `src/lib/config.ts` |
 | Modules, summaries, facts, videos, guideline links | `src/data/modules.ts` |
-| Exam questions | `src/data/quizzes.ts` (drafts are marked `draft: true`) |
+| Exams | Google Drive folder linked from `config.links.examFolder` |
 | Prioritization | `src/data/prioritization.json`, copied from the Prod roadmap tab of the FY27 sheet |
 | Phase timeline | `src/data/timeline.json`, or let the sync workflow write it from Jira project FY27 |
 | Show and Tell sessions | `src/data/showtell.json` |

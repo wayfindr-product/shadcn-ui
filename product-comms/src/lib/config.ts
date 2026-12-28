@@ -19,6 +19,7 @@ export const config = {
   leaderboardCsv: "",
 
   jiraSite: "wayfindr.atlassian.net",
+  demoPlaylistId: "PLAFYB2c5n31c",
   links: {
     demoEnvironment: "https://testing.bundle.wayfindr.io/",
     demoAdminEnvironment: "https://admin.testing.bundle.wayfindr.io/",
@@ -32,17 +33,26 @@ export const config = {
     /** Jira Product Discovery "Create idea" form. Feedback goes here as ideas. */
     jiraDiscoveryIdeaForm: "",
     demoPlaylist: "https://youtube.com/playlist?list=PLAFYB2c5n31c",
+    examFolder: "https://drive.google.com/drive/folders/1fe08Y6IripWen4fMd_90Q7jBLpOptmlo?usp=sharing",
   },
 
   /** Clickable prototypes for sales and marketing demos. Add artifact links here. */
   playground: [
     {
-      title: "Freight Desk prototype",
-      description: "Purchase orders, bookings and supplier confirmations in the redesigned desk.",
-      url: "https://claude.ai/artifact/49y3w6DRqWtVew33D2cAEo",
-      tag: "Global Freight",
+      title: "Screen guidelines",
+      description: "Every Bundle 2.0 screen with the rules behind it: what each field means, who sees it and what happens next.",
+      url: "https://claude.ai/artifact/QhshCV9U6FZsumpvc2gews",
+      tag: "Reference",
+      cta: "Open screen guidelines",
     },
-  ] as { title: string; description: string; url: string; tag: string }[],
+    {
+      title: "Prototype",
+      description: "A clickable Bundle 2.0, starting at the client dashboard. Use it to show a flow before it is live.",
+      url: "https://claude.ai/artifact/H9SbZez1Wgj2LdQHckHM7k#client-dashboard",
+      tag: "Prototype",
+      cta: "Open prototype",
+    },
+  ] as { title: string; description: string; url: string; tag: string; cta: string }[],
 }
 
 export type Config = typeof config

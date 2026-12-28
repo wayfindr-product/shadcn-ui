@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { ExternalLink, Lightbulb, Bug, HelpCircle, Trash2, Sparkles, Gamepad2, MonitorPlay } from "lucide-react"
+import { ExternalLink, Lightbulb, Bug, HelpCircle, Trash2, Gamepad2, MonitorPlay } from "lucide-react"
 import { PageTop } from "@/components/Shell"
 import { Card, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -51,7 +51,7 @@ export function Live() {
     <div className="enter flex flex-col gap-5">
       <PageTop title="Bundle Live" lead="Try the product, show it to a client, and tell the product team what you found." />
 
-      <section className="grid gap-3.5 md:grid-cols-2">
+      <section className="grid gap-3.5">
         <Card glow className="flex flex-col gap-3">
           <CardHeader className="mb-0"><div className="flex items-center gap-2.5"><span className="grid size-9 place-items-center rounded-[10px] bg-green-tint text-green"><MonitorPlay className="size-4.5" /></span><h2>Demo environment</h2></div><Badge tone="green">Safe to play</Badge></CardHeader>
           <p className="text-sm text-mut">A test instance of Bundle 2.0 with sample clients, orders and warehouses. Nothing you do here reaches a real client. Ask the product team for a login if you do not have one.</p>
@@ -60,26 +60,19 @@ export function Live() {
             <a href={config.links.demoAdminEnvironment} target="_blank" rel="noreferrer" className={buttonClass({ variant: "outline" })}>Open internal demo <ExternalLink /></a>
           </div>
         </Card>
-        <Card glow className="relative flex flex-col gap-3 overflow-hidden">
-          <div className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-gold/10 blur-2xl" />
-          <CardHeader className="mb-0"><div className="flex items-center gap-2.5"><span className="grid size-9 place-items-center rounded-[10px] bg-gold-tint text-gold-2"><Sparkles className="size-4.5" /></span><h2>Sales assistant</h2></div><Badge tone="gold">Coming soon</Badge></CardHeader>
-          <p className="text-sm text-mut">Ask what Bundle does today, what is committed for this year, and what a client can expect, with answers drawn from the product requirements, technical designs and Jira. Dates stay at quarter level so proposals do not over-promise.</p>
-          <p className="mt-auto text-xs text-faint">In testing with the product team. Until then, the guidelines and the timeline are the source of truth.</p>
-        </Card>
       </section>
 
       <section>
-        <div className="mb-3 flex items-center gap-2.5"><Gamepad2 className="size-5 text-gold" /><h2>Playground</h2><span className="text-sm text-mut">Clickable prototypes for sales and marketing demos.</span></div>
+        <div className="mb-3 flex items-center gap-2.5"><Gamepad2 className="size-5 text-gold" /><h2>Playground</h2><span className="text-sm text-mut">The screen guidelines and the clickable prototype, for demos and design reviews.</span></div>
         <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {config.playground.map((p) => (
             <a key={p.url} href={p.url} target="_blank" rel="noreferrer" className="group rounded-card border border-line bg-card p-5 no-underline transition-[transform,border-color] hover:-translate-y-0.5 hover:border-gold/60">
               <Badge tone="purple">{p.tag}</Badge>
               <h3 className="mt-3 text-ink group-hover:text-gold-2">{p.title}</h3>
               <p className="mt-1 text-sm text-mut">{p.description}</p>
-              <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-gold">Open prototype <ExternalLink className="size-3.5" /></span>
+              <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-gold">{p.cta} <ExternalLink className="size-3.5" /></span>
             </a>
           ))}
-          <div className="grid place-items-center rounded-card border border-dashed border-line p-5 text-center text-sm text-faint">More prototypes arrive as modules reach design. Ask the product team to add yours.</div>
         </div>
       </section>
 

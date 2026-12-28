@@ -4,37 +4,26 @@ import { PageTop } from "@/components/Shell"
 import { Badge, statusTone } from "@/components/ui/badge"
 import { Bar } from "@/components/ui/progress"
 import { buttonClass } from "@/components/ui/button"
-import { Rankings, Badges } from "@/components/Rankings"
 import { useStore } from "@/hooks/useStore"
-import { pointsFor } from "@/lib/store"
 import { modules } from "@/data/modules"
-import { quizFor } from "@/data/quizzes"
+import { stepsFor } from "@/lib/progress"
 import { config } from "@/lib/config"
 import { cn } from "@/lib/utils"
 
 export function Learn() {
-  const { attempts, viewed } = useStore()
-  const p = pointsFor(attempts, viewed)
+  const { viewed } = useStore()
   return (
     <div className="enter flex flex-col gap-6">
-      <PageTop title="Learn Bundle" lead="Read the guideline, watch the demo, take the exam. Each module takes about fifteen minutes. Scores feed the rankings and reset each quarter.">
+      <PageTop title="Learn Bundle 2.0" lead="Read the guideline, watch the demo, take the exam. Each module takes about fifteen minutes.">
+        <a href={config.links.demoPlaylist} target="_blank" rel="noreferrer" className={buttonClass({ variant: "outline" })}>Demo playlist <ExternalLink /></a>
         <a href={config.links.guidelinesSpace} target="_blank" rel="noreferrer" className={buttonClass({ variant: "outline" })}>All guidelines <ExternalLink /></a>
       </PageTop>
-
-      <section>
-        <div className="mb-3 flex flex-wrap items-end justify-between gap-3"><h2>Rankings</h2><Badges /></div>
-        <Rankings />
-      </section>
 
       <section>
         <h2 className="mb-3">Modules</h2>
         <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
           {modules.map((m, i) => {
-            const best = p.best.get(m.id)
-            const seen = viewed[m.id] ?? []
-            const quiz = quizFor(m.id)
-            const steps = [seen.includes("guideline"), seen.includes("video") || !m.video, !!best?.passed]
-            const done = steps.filter(Boolean).length
+            const { steps, done } = stepsFor(viewed[m.id] ?? [])
             return (
               <Link key={m.id} to={`/app/learn/${m.id}`} className={cn("group flex flex-col gap-3 rounded-card border border-line bg-card p-5 no-underline transition-[transform,border-color] hover:-translate-y-0.5 hover:border-gold/60", m.status !== "Live" && "opacity-80")}>
                 <div className="flex items-start justify-between gap-3">
@@ -48,8 +37,8 @@ export function Learn() {
                 <div className="mt-auto">
                   <div className="mb-1.5 flex items-center gap-3 text-xs text-mut">
                     <Step ok={steps[0]} icon={BookOpen} label="Guideline" />
-                    <Step ok={steps[1]} icon={PlayCircle} label={m.video ? "Demo" : "No demo"} />
-                    <Step ok={steps[2]} icon={ClipboardCheck} label={quiz ? (best ? `${best.pct}%` : "Exam") : "Exam soon"} />
+                    <Step ok={steps[1]} icon={PlayCircle} label="Demo" />
+                    <Step ok={steps[2]} icon={ClipboardCheck} label="Exam" />
                   </div>
                   <Bar value={(done / 3) * 100} tone={done === 3 ? "green" : "gold"} />
                 </div>

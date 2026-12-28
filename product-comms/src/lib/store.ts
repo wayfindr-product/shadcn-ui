@@ -61,7 +61,7 @@ export const store = {
     localStorage.removeItem(K.user)
     emit()
   },
-  markViewed(moduleId: string, what: "guideline" | "video" | "facts") {
+  markViewed(moduleId: string, what: "guideline" | "video" | "facts" | "exam") {
     const v = store.viewed()
     const list = new Set(v[moduleId] ?? [])
     const isNew = !list.has(what)

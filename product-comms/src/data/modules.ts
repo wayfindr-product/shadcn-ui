@@ -1,8 +1,8 @@
 /**
  * Bundle modules as taught in the Product Education area. Summaries and facts
  * come from the Bundle 2.0 guidelines in the Confluence Guest space.
- * Replace `video` with a YouTube ID or a Supademo URL per module, and swap the
- * draft quiz for the product team's own exam (see src/data/quizzes.ts).
+ * Add a YouTube ID per module so its Demo tab opens that video on the playlist;
+ * without one the tab opens the whole playlist.
  */
 export type Module = {
   id: string
