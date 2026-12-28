@@ -1,13 +1,12 @@
 #!/usr/bin/env node
 /**
- * Pulls ideas from a Jira Product Discovery project and writes
- * src/data/roadmap.json in the shape the Timeline page reads.
+ * Pulls ideas from the FY27 Jira Product Discovery project and writes
+ * src/data/timeline.json in the shape the roadmap page reads.
  *
  * Env: JIRA_SITE (e.g. wayfindr.atlassian.net), JIRA_EMAIL, JIRA_API_TOKEN,
- *      JPD_PROJECT_KEY (the discovery project key), optional JPD_JQL.
+ *      JPD_PROJECT_KEY (FY27), optional JPD_JQL.
  *
- * Field mapping is deliberately simple. Edit `mapIssue` once you know which
- * JPD fields hold status, workstream and the start and target dates.
+ * Field ids below are the FY27 project's own, read on 2026-12-28.
  */
 import { writeFile } from "node:fs/promises"
 
@@ -17,6 +16,7 @@ if (!JIRA_SITE || !JIRA_EMAIL || !JIRA_API_TOKEN || !JPD_PROJECT_KEY) {
   process.exit(0)
 }
 
+const F = { module: "customfield_10352", moduleList: "customfield_10367", phase: "customfield_10368", start: "customfield_10360", target: "customfield_10359", team: "customfield_10001" }
 const auth = "Basic " + Buffer.from(`${JIRA_EMAIL}:${JIRA_API_TOKEN}`).toString("base64")
 const jql = JPD_JQL || `project = ${JPD_PROJECT_KEY} ORDER BY rank ASC`
 
@@ -27,7 +27,7 @@ async function search() {
     const url = new URL(`https://${JIRA_SITE}/rest/api/3/search/jql`)
     url.searchParams.set("jql", jql)
     url.searchParams.set("maxResults", "100")
-    url.searchParams.set("fields", "summary,status,labels,created,duedate,description,customfield_*")
+    url.searchParams.set("fields", ["summary", "status", ...Object.values(F)].join(","))
     if (nextPageToken) url.searchParams.set("nextPageToken", nextPageToken)
     const res = await fetch(url, { headers: { Authorization: auth, Accept: "application/json" } })
     if (!res.ok) throw new Error(`Jira ${res.status}: ${await res.text()}`)
@@ -38,40 +38,25 @@ async function search() {
   return issues
 }
 
-const STATUS_MAP = { done: "Live", "in progress": "In development", committed: "Committed", "now": "In development", next: "Committed", later: "Exploring", "parking lot": "Exploring" }
+/** JPD date fields arrive as a JSON string: {"start":"2027-01-04","end":"2027-01-04"}. */
+const day = (v) => { try { return (typeof v === "string" ? JSON.parse(v) : v)?.start ?? null } catch { return null } }
+const norm = (s) => (s || "").replace(/\s*-\s*Phase 2/i, " Phase 2").replace(/\bmanagement\b/, "Management").trim()
 
-function mapIssue(issue, i) {
+function mapIssue(issue) {
   const f = issue.fields
-  const raw = (f.status?.name || "").toLowerCase()
-  const status = STATUS_MAP[raw] || "Exploring"
-  const created = (f.created || "").slice(0, 10)
-  const due = f.duedate || null
-  // Fall back to a one-quarter window from creation when JPD has no dates.
-  const start = due ? new Date(new Date(due).setMonth(new Date(due).getMonth() - 3)).toISOString().slice(0, 10) : created
-  const end = due || new Date(new Date(created).setMonth(new Date(created).getMonth() + 3)).toISOString().slice(0, 10)
   return {
     key: issue.key,
-    title: f.summary,
-    initiative: f.labels?.[0] || "Roadmap",
-    workstream: f.labels?.[1] || "Core Platform",
-    status,
-    priority: i + 1,
-    start,
-    end,
-    requestedBy: "",
-    outcome: plain(f.description),
+    module: norm(f[F.module]) || f[F.moduleList]?.[0]?.value || "Unassigned",
+    phase: f[F.phase]?.[0]?.value ?? null,
+    summary: (f.summary || "").trim(),
+    start: day(f[F.start]),
+    end: day(f[F.target]),
+    status: f.status?.name ?? "",
+    team: f[F.team]?.name ?? null,
   }
 }
 
-function plain(adf) {
-  if (!adf || typeof adf !== "object") return ""
-  const out = []
-  const walk = (n) => { if (n.text) out.push(n.text); (n.content || []).forEach(walk) }
-  walk(adf)
-  return out.join(" ").slice(0, 240)
-}
-
 const issues = await search()
-const json = { source: `Synced from Jira Product Discovery project ${JPD_PROJECT_KEY}`, updatedAt: new Date().toISOString().slice(0, 10), items: issues.map(mapIssue) }
-await writeFile(new URL("../src/data/roadmap.json", import.meta.url), JSON.stringify(json, null, 2) + "\n")
-console.log(`Wrote ${json.items.length} roadmap items.`)
+const json = { source: `Jira Product Discovery project ${JPD_PROJECT_KEY}`, updatedAt: new Date().toISOString().slice(0, 10), items: issues.map(mapIssue) }
+await writeFile(new URL("../src/data/timeline.json", import.meta.url), JSON.stringify(json, null, 2) + "\n")
+console.log(`Wrote ${json.items.length} ideas.`)

@@ -1,6 +1,6 @@
 # Bundle Product Hub
 
-Internal web app for FY27 product communication at Wayfindr. One place for the roadmap, roll-out and Show and Tell timelines, the Bundle demo environment and prototypes, feedback to the product team, and a short exam per module with rankings.
+Internal web app for FY27 product communication at Wayfindr. One place for the FY27 product roadmap (prioritization, phase timeline and Show and Tell), the Bundle demo environment and prototypes, feedback to the product team, and a short exam per module with rankings.
 
 Static site: React, Vite, Tailwind, shadcn-style components. Hosted on GitHub Pages. No backend; optional Google Sheet for tracking.
 
@@ -31,14 +31,15 @@ To log sign-ins and scores for the whole company, follow `scripts/apps-script/RE
 | Links, demo URLs, playground prototypes, Jira form | `src/lib/config.ts` |
 | Modules, summaries, facts, videos, guideline links | `src/data/modules.ts` |
 | Exam questions | `src/data/quizzes.ts` (drafts are marked `draft: true`) |
-| Product roadmap | `src/data/roadmap.json`, or let the sync workflow write it |
+| Prioritization | `src/data/prioritization.json`, copied from the Prod roadmap tab of the FY27 sheet |
+| Phase timeline | `src/data/timeline.json`, or let the sync workflow write it from Jira project FY27 |
 | Roll-out waves | `src/data/rollout.json` |
 | Show and Tell sessions | `src/data/showtell.json` |
 | Teams in the sign-in form | `src/data/team.ts` |
 
 ## Roadmap sync from Jira Product Discovery
 
-`scripts/sync-jira.mjs` reads a discovery project and rewrites `roadmap.json`. The `Sync roadmap` workflow runs it each weekday morning and commits the result. Set repository variables `JIRA_SITE` and `JPD_PROJECT_KEY`, and secrets `JIRA_EMAIL` and `JIRA_API_TOKEN`. The field mapping in `mapIssue` is a starting point; adjust it to the discovery project's date and status fields.
+`scripts/sync-jira.mjs` reads the FY27 discovery project and rewrites `timeline.json` (module, phase, project start, project target, squad). The `Sync roadmap` workflow runs it each weekday morning and commits the result. Set repository variables `JIRA_SITE` (wayfindr.atlassian.net) and `JPD_PROJECT_KEY` (FY27), and secrets `JIRA_EMAIL` and `JIRA_API_TOKEN`. The prioritization tab is not synced: paste new rows into `prioritization.json` when the sheet changes.
 
 ## Feedback to Jira
 

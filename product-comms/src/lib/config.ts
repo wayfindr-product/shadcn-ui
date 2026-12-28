@@ -18,6 +18,7 @@ export const config = {
    *  rankings show the whole company instead of this browser only. */
   leaderboardCsv: "",
 
+  jiraSite: "wayfindr.atlassian.net",
   links: {
     demoEnvironment: "https://testing.bundle.wayfindr.io/",
     demoAdminEnvironment: "https://admin.testing.bundle.wayfindr.io/",
@@ -27,8 +28,7 @@ export const config = {
     guidelinesSpace: "https://wayfindr.atlassian.net/wiki/spaces/GS/overview",
     helpCenter: "https://wayfindr.atlassian.net/wiki/spaces/KB/overview",
     roadmapSheet: "https://docs.google.com/spreadsheets/d/1qXz8NbaAtbbFaXrlu4HyurMeyi4D3Oct6G42tJ-EfjM/edit",
-    jiraDiscoveryProduct: "https://wayfindr.atlassian.net/jira/discovery/share/views/caf4280f-1428-47f0-93ea-a31e2f8d0bf4",
-    jiraDiscoveryRollout: "https://wayfindr.atlassian.net/jira/discovery/share/views/a34acb2c-a866-4ace-8e2c-9b7b3ed4020e",
+    jiraDiscoveryProduct: "https://wayfindr.atlassian.net/jira/polaris/projects/FY27/ideas/view/a34acb2c-a866-4ace-8e2c-9b7b3ed4020e",
     /** Jira Product Discovery "Create idea" form. Feedback goes here as ideas. */
     jiraDiscoveryIdeaForm: "",
     demoPlaylist: "https://youtube.com/playlist?list=PLAFYB2c5n31c",

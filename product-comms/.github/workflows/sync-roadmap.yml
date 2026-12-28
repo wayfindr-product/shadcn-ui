@@ -26,5 +26,5 @@ jobs:
         run: |
           git config user.name "roadmap-sync"
           git config user.email "roadmap-sync@users.noreply.github.com"
-          git add src/data/roadmap.json
-          git diff --cached --quiet || git commit -m "chore: sync roadmap from Jira" && git push
+          git add src/data/timeline.json
+          git diff --cached --quiet || git commit -m "chore: sync FY27 timeline from Jira" && git push

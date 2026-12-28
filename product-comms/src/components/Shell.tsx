@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 
 const NAV = [
   { to: "/app/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/app/timeline", label: "Timeline", icon: CalendarRange },
+  { to: "/app/timeline", label: "FY27 roadmap", icon: CalendarRange },
   { to: "/app/live", label: "Bundle Live", icon: PlayCircle },
   { to: "/app/learn", label: "Learn Bundle", icon: GraduationCap },
 ]

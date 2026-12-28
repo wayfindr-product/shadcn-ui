@@ -2,18 +2,20 @@ import { Link } from "react-router-dom"
 import { ArrowRight, CalendarDays, MessageSquareText, Users, BookOpenCheck } from "lucide-react"
 import { PageTop } from "@/components/Shell"
 import { Card, CardHeader } from "@/components/ui/card"
-import { Badge, statusTone } from "@/components/ui/badge"
+import { Badge } from "@/components/ui/badge"
 import { Bar, Ring } from "@/components/ui/progress"
 import { Bars } from "@/components/Charts"
 import { Rankings, useRows } from "@/components/Rankings"
 import { buttonClass } from "@/components/ui/button"
 import { useStore } from "@/hooks/useStore"
 import { pointsFor } from "@/lib/store"
-import { modules, liveModules } from "@/data/modules"
-import roadmap from "@/data/roadmap.json"
+import { liveModules } from "@/data/modules"
+import prioritization from "@/data/prioritization.json"
+import timeline from "@/data/timeline.json"
+import { PHASES, PHASE_FILL } from "./Timeline"
 import showtell from "@/data/showtell.json"
 import { departments, headcount } from "@/data/team"
-import { fmtDate } from "@/lib/utils"
+import { cn, fmtDate } from "@/lib/utils"
 
 export function Dashboard() {
   const { user, attempts, viewed, feedback, events } = useStore()
@@ -25,7 +27,10 @@ export function Dashboard() {
   const signedIn = remote ? rows.length : new Set(events.filter((e) => e.type === "sign_in").map((e) => e.email)).size
   const passRate = rows.length ? Math.round((rows.reduce((n, r) => n + r.passed, 0) / (rows.length * liveModules.length)) * 100) : 0
   const byDept = departments.map((d) => ({ name: d, value: rows.filter((r) => r.department === d).length })).filter((d) => d.value > 0 || !remote)
-  const statusCount = (s: string) => roadmap.items.filter((i) => i.status === s).length
+  const todayIso = new Date().toISOString().slice(0, 10)
+  const phaseNow = (ph: string) => timeline.items.filter((i) => i.phase === ph && i.start && i.end && i.start <= todayIso && i.end >= todayIso).length
+  const phaseAll = (ph: string) => timeline.items.filter((i) => i.phase === ph).length
+  const thisQuarter = prioritization.items.filter((i) => i.quarter === "Q1").slice(0, 5)
   const understood = liveModules.map((m) => ({ m, best: p.best.get(m.id)?.pct ?? 0, seen: (viewed[m.id] ?? []).length }))
 
   return (
@@ -44,29 +49,25 @@ export function Dashboard() {
       <section className="grid gap-3.5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card>
           <CardHeader>
-            <div><h2>Development summary</h2><p className="text-sm text-mut">From the FY27 roadmap. Updated {roadmap.updatedAt}.</p></div>
-            <Link to="/app/timeline" className={buttonClass({ variant: "outline", size: "sm" })}>Open timeline</Link>
+            <div><h2>FY27 roadmap</h2><p className="text-sm text-mut">Phases running now, from Jira Product Discovery. Synced {timeline.updatedAt}.</p></div>
+            <Link to="/app/timeline" className={buttonClass({ variant: "outline", size: "sm" })}>Open roadmap</Link>
           </CardHeader>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {[
-              ["Live", liveModules.length, "green"],
-              ["In development", statusCount("In development") + modules.filter((m) => m.status === "In development").length, "gold"],
-              ["Committed", statusCount("Committed"), "blue"],
-              ["Exploring", statusCount("Exploring"), "purple"],
-            ].map(([l, n, t]) => (
-              <div key={l as string} className="rounded-xl bg-side p-3.5">
-                <Badge tone={t as "green"}>{l}</Badge>
-                <div className="mt-2 font-display text-3xl font-extrabold num">{n}</div>
+            {PHASES.map((ph) => (
+              <div key={ph} className="rounded-xl bg-side p-3.5">
+                <span className="flex items-center gap-1.5 text-xs font-bold text-mut"><i className={cn("inline-block size-2 rounded-full", PHASE_FILL[ph])} />{ph}</span>
+                <div className="mt-2 font-display text-3xl font-extrabold num">{phaseNow(ph)}</div>
+                <div className="text-xs text-faint">of {phaseAll(ph)} planned</div>
               </div>
             ))}
           </div>
-          <h3 className="mb-2 mt-5">Top priorities this quarter</h3>
+          <h3 className="mb-2 mt-5">Priorities for Q1 2027</h3>
           <ol className="grid gap-1.5">
-            {roadmap.items.slice(0, 4).map((i) => (
-              <li key={i.key} className="flex items-center gap-3 rounded-[10px] bg-side px-3 py-2.5">
+            {thisQuarter.map((i) => (
+              <li key={i.priority} className="flex items-center gap-3 rounded-[10px] bg-side px-3 py-2.5">
                 <span className="num w-5 text-center font-display font-bold text-gold">{i.priority}</span>
                 <span className="flex-1 truncate font-bold">{i.title}</span>
-                <Badge tone={statusTone(i.status)}>{i.status}</Badge>
+                {i.inProgress && <Badge tone="gold">In progress</Badge>}
               </li>
             ))}
           </ol>

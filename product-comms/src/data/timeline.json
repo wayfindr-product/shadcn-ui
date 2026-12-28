@@ -1,0 +1,316 @@
+{
+  "source": "Jira Product Discovery project FY27, view a34acb2c",
+  "updatedAt": "2026-12-28",
+  "items": [
+    {
+      "key": "FY27-28",
+      "module": "Order Management Phase 2",
+      "phase": "Discovery",
+      "summary": "Research + Prototype + Feedback",
+      "start": "2027-01-04",
+      "end": "2027-01-17",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-30",
+      "module": "Internal Dashboard Phase 2",
+      "phase": "Discovery",
+      "summary": "Research + Prototype + Feedback",
+      "start": "2027-02-01",
+      "end": "2027-02-14",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-31",
+      "module": "Client Admin Backoffice",
+      "phase": "Delivery",
+      "summary": "Build",
+      "start": "2027-01-18",
+      "end": "2027-02-14",
+      "status": "Parking lot",
+      "team": "Squad Fable"
+    },
+    {
+      "key": "FY27-32",
+      "module": "Wynn Freight Desk migration to Bundle",
+      "phase": null,
+      "summary": "Wynn Freight Desk migration to Bundle",
+      "start": null,
+      "end": null,
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-33",
+      "module": "Inventory Management Phase 2",
+      "phase": "Discovery",
+      "summary": "Research + Prototype + Feedback",
+      "start": "2027-01-04",
+      "end": "2027-01-17",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-35",
+      "module": "Inventory Management Phase 2",
+      "phase": "Discovery",
+      "summary": "PRD Creation + Refinement",
+      "start": "2027-01-18",
+      "end": "2027-01-31",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-37",
+      "module": "Inventory Management Phase 2",
+      "phase": "Discovery",
+      "summary": "TDD + Ticket Creation",
+      "start": "2027-02-01",
+      "end": "2027-02-14",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-38",
+      "module": "Client Admin Backoffice",
+      "phase": "Testing",
+      "summary": "Release Review + E2E Testing",
+      "start": "2027-02-15",
+      "end": "2027-02-28",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-40",
+      "module": "Client Admin Backoffice",
+      "phase": "Education",
+      "summary": "Internal release + Workshop",
+      "start": "2027-03-15",
+      "end": "2027-03-28",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-42",
+      "module": "Client Admin Backoffice",
+      "phase": "Testing",
+      "summary": "Bugs Fixing + User Guide Creation",
+      "start": "2027-03-01",
+      "end": "2027-03-14",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-43",
+      "module": "Client Admin Backoffice",
+      "phase": "Discovery",
+      "summary": "TDD & Ticket Creation",
+      "start": "2027-01-04",
+      "end": "2027-01-17",
+      "status": "Discovery",
+      "team": null
+    },
+    {
+      "key": "FY27-44",
+      "module": "Client Admin Backoffice",
+      "phase": "Discovery",
+      "summary": "PRD Creation + Refinement",
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "status": "Parking lot",
+      "team": "Squad Fable"
+    },
+    {
+      "key": "FY27-45",
+      "module": "Order Management Phase 2",
+      "phase": "Discovery",
+      "summary": "PRD Creation + Refinement",
+      "start": "2027-01-18",
+      "end": "2027-01-31",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-46",
+      "module": "Inventory Management Phase 2",
+      "phase": "Delivery",
+      "summary": "Build",
+      "start": "2027-02-15",
+      "end": "2027-03-14",
+      "status": "Parking lot",
+      "team": "Squad Fable"
+    },
+    {
+      "key": "FY27-47",
+      "module": "Order Management Phase 2",
+      "phase": "Delivery",
+      "summary": "Build",
+      "start": "2027-02-15",
+      "end": "2027-03-14",
+      "status": "Parking lot",
+      "team": "Squad Fable"
+    },
+    {
+      "key": "FY27-48",
+      "module": "Order Management Phase 2",
+      "phase": "Discovery",
+      "summary": "TDD + Ticket Creation",
+      "start": "2027-02-01",
+      "end": "2027-02-14",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-49",
+      "module": "Internal Dashboard Phase 2",
+      "phase": "Discovery",
+      "summary": "PRD Creation + Refinement",
+      "start": "2027-02-15",
+      "end": "2027-02-28",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-50",
+      "module": "Internal Dashboard Phase 2",
+      "phase": "Discovery",
+      "summary": "TDD + Ticket Creation",
+      "start": "2027-03-01",
+      "end": "2027-03-14",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-51",
+      "module": "Inventory Management Phase 2",
+      "phase": "Testing",
+      "summary": "Release Review + E2E Testing",
+      "start": "2027-03-15",
+      "end": "2027-03-28",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-52",
+      "module": "Order Management Phase 2",
+      "phase": "Testing",
+      "summary": "Release Review + E2E Testing",
+      "start": "2027-03-15",
+      "end": "2027-03-28",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-53",
+      "module": "Internal Dashboard Phase 2",
+      "phase": "Delivery",
+      "summary": "Build",
+      "start": "2027-03-15",
+      "end": "2027-03-28",
+      "status": "Parking lot",
+      "team": "Squad Astra"
+    },
+    {
+      "key": "FY27-54",
+      "module": "Inventory Management Phase 2",
+      "phase": "Testing",
+      "summary": "Bugs Fixing + User Guide Creation",
+      "start": "2027-03-29",
+      "end": "2027-04-11",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-55",
+      "module": "Order Management Phase 2",
+      "phase": "Testing",
+      "summary": "Bugs Fixing + User Guide Creation",
+      "start": "2027-03-29",
+      "end": "2027-04-11",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-56",
+      "module": "Freight Desk",
+      "phase": "Education",
+      "summary": "Internal Release + Workshop",
+      "start": "2027-03-01",
+      "end": "2027-03-14",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-57",
+      "module": "Inventory Management Phase 2",
+      "phase": "Education",
+      "summary": "Internal release + workshop",
+      "start": "2027-04-12",
+      "end": "2027-04-25",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-58",
+      "module": "Order Management Phase 2",
+      "phase": "Education",
+      "summary": "Internal release + workshop",
+      "start": "2027-04-12",
+      "end": "2027-04-25",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-59",
+      "module": "Internal Dashboard Phase 2",
+      "phase": "Testing",
+      "summary": "Bugs Fixing + User Guide Creation",
+      "start": "2027-03-29",
+      "end": "2027-04-11",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-60",
+      "module": "Freight Desk",
+      "phase": "Delivery",
+      "summary": "Build",
+      "start": "2027-01-04",
+      "end": "2027-01-31",
+      "status": "Parking lot",
+      "team": "Squad Astra"
+    },
+    {
+      "key": "FY27-61",
+      "module": "Freight Desk",
+      "phase": "Testing",
+      "summary": "Release Review + E2E Testing",
+      "start": "2027-02-01",
+      "end": "2027-02-14",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-62",
+      "module": "Freight Desk",
+      "phase": "Testing",
+      "summary": "Copy of Release Review + E2E Testing",
+      "start": "2027-02-01",
+      "end": "2027-02-14",
+      "status": "Parking lot",
+      "team": null
+    },
+    {
+      "key": "FY27-63",
+      "module": "Freight Desk",
+      "phase": "Testing",
+      "summary": "Bugs Fixing & User Guide Creation",
+      "start": "2027-02-15",
+      "end": "2027-02-28",
+      "status": "Parking lot",
+      "team": null
+    }
+  ]
+}
